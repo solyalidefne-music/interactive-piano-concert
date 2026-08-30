@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genç Parmaklar Piyano Resitali</title>
+  <style>
+    :root {
+      --bg-dark: #0a0608;
+      --bg-card: rgba(10, 7, 10, 0.25);
+--bg-card-hover: rgba(25, 14, 20, 0.38);
+--accent-burgundy: rgba(74, 14, 23, 0.55);
+--accent-plum: rgba(42, 8, 21, 0.35);
+      --gold-primary: #f3ce5c;
+      --gold-light: #fff3c4;
+      --gold-glow: rgba(243, 206, 92, 0.4);
+      --text-light: #fefad6;
+      --text-muted: #d8c8d5;
+      --text-main: #ffffff;
+      --border-gold: rgba(243, 206, 92, 0.35);
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-color: var(--bg-dark);
+      /* Full-bleed immersive environment with subtle gradient overlay for legibility */
+      background-image: 
+        linear-gradient(
+          to bottom,
+          rgba(10, 6, 8, 0.25) 0%,
+          rgba(10, 6, 8, 0.45) 50%,
+          rgba(10, 6, 8, 0.75) 100%
+        ),
+        url('https://i.postimg.cc/pLT4q2FF/IMG-3769.webp');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Typography */
+    h1, h2, h3, .serif { font-family: var(--font-serif); }
+    h1 { font-size: 2.5rem; color: var(--gold-primary); text-align: center; margin-bottom: 0.5rem; text-shadow: 0 0 15px var(--gold-glow); letter-spacing: 0.5px; }
+    h2 { font-size: 1.6rem; color: var(--gold-light); margin-bottom: 1.2rem; border-bottom: 1px solid var(--border-gold); padding-bottom: 0.5rem; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+
+    /* Layout & Components */
+    header {
+      background: rgba(12, 7, 10, 0.5);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 1.2rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    nav { display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap; }
+    nav button {
+      background: rgba(20, 10, 15, 0.4);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 0.55rem 1.1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.3s ease;
+    }
+    nav button.active, nav button:hover {
+      background: var(--gold-primary);
+      color: #0d0608;
+      font-weight: 600;
+      box-shadow: 0 0 15px var(--gold-glow);
+      border-color: var(--gold-primary);
+    }
+
+    main { flex: 1; padding: 2rem 1rem; max-width: 920px; margin: 0 auto; width: 100%; }
+    .section-page { display: none; }
+    .section-page.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Translucent Glassmorphism Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover {
+      border-color: rgba(243, 206, 92, 0.5);
+    }
+
+    /* Hero Section */
+    .piano-hero {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  position: relative;
+  background: transparent !important;
+  border-radius: 16px;
+}
+      border: 1px solid var(--border-gold);
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    .piano-keys {
+      display: flex;
+      justify-content: center;
+      height: 42px;
+      margin: 1.8rem auto 0;
+      max-width: 250px;
+    }
+    .key { width: 15px; height: 100%; background: #ffffff; border: 1px solid #111; border-radius: 0 0 3px 3px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+    .key.black { width: 11px; height: 60%; background: #111; margin: 0 -5.5px; z-index: 2; box-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, #d4a027 100%);
+      color: #0d0608;
+      border: none;
+      padding: 0.85rem 1.4rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: all 0.2s ease;
+    }
+    .btn:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 0 15px var(--gold-glow); }
+    .btn-secondary {
+      background: rgba(15, 8, 12, 0.5);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      backdrop-filter: blur(4px);
+    }
+    .btn-danger { background: var(--accent-burgundy); color: #fff; border: 1px solid rgba(255,100,100,0.3); }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.38rem;
+      margin-bottom: 0.9rem;
+      background: rgba(10, 5, 8, 0.6);
+      border: 1px solid var(--border-gold);
+      color: #fff;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    /* Live Experience UI */
+    .poll-option {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-gold);
+      padding: 0.9rem;
+      margin: 0.6rem 0;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+    .poll-option:hover { background: var(--bg-card-hover); border-color: var(--gold-primary); }
+    .poll-option.selected { border-color: var(--gold-primary); background: rgba(243, 206, 92, 0.25); }
+    .progress-bar { height: 10px; background: rgba(0,0,0,0.4); border-radius: 5px; overflow: hidden; margin-top: 6px; border: 1px solid rgba(255,255,255,0.1); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-primary), var(--gold-light)); width: 0%; transition: width 0.5s ease; }
+
+    /* Admin Styles */
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .admin-tab-nav { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .admin-tab-nav button { white-space: nowrap; font-size: 0.8rem; }
+    .badge { background: var(--accent-burgundy); padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; color: var(--gold-light); border: 1px solid var(--border-gold); }
+
+    /* Utilities */
+    .text-gold { color: var(--gold-primary); text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+    .text-muted { color: var(--text-muted); font-size: 0.9rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Genç Parmaklar</h1>
+    <nav>
+      <button onclick="switchTab('home')" id="nav-home" class="active">Ana Sayfa</button>
+      <button onclick="switchTab('program')" id="nav-program">Program</button>
+      <button onclick="switchTab('pianists')" id="nav-pianists">Piyanistler</button>
+      <button onclick="switchTab('live')" id="nav-live">Canlı Deneyim</button>
+      <button onclick="switchTab('admin')" id="nav-admin">Yönetim</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="page-home" class="section-page active">
+      <div class="piano-hero">
+        <h1 id="home-title" class="serif">Genç Parmaklar Piyano Resitali</h1>
+        <p class="text-gold" id="home-meta">1 Eylül 2026 | Güzelyurt AKM</p>
+        <p style="margin-top: 1rem;" id="home-intro">Klasik müziğin büyüsünü canlı yarışma heyecanıyla buluşturan dijital konser deneyimine hoş geldiniz.</p>
+        <div class="piano-keys">
+          <div class="key"></div><div class="key black"></div><div class="key"></div><div class="key black"></div><div class="key"></div><div class="key"></div><div class="key black"></div><div class="key"></div><div class="key black"></div><div class="key"></div><div class="key black"></div><div class="key"></div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 4px solid var(--gold-primary);">
+        <span class="badge">ŞU ANDA SAHNEDE</span>
+        <h3 id="now-pianist" style="margin-top: 0.5rem;">Performans Bekleniyor</h3>
+        <p id="now-piece" class="text-gold">-</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <button class="btn btn-secondary" onclick="switchTab('program')">Programı İncele</button>
+        <button class="btn" onclick="switchTab('live')">Canlı Yayına Katıl</button>
+      </div>
+    </section>
+
+    <section id="page-program" class="section-page">
+      <h2>Konser Programı</h2>
+      <div id="program-list"></div>
+    </section>
+
+    <section id="page-pianists" class="section-page">
+      <h2>Piyanistler</h2>
+      <div id="pianists-list"></div>
+    </section>
+
+    <section id="page-live" class="section-page">
+      <div id="live-join" class="card">
+        <h3>Canlı Deneyime Katıl</h3>
+        <p class="text-muted" style="margin-bottom: 1rem;">Yarışmada kullanılacak takma adınızı giriniz.</p>
+        <input type="text" id="player-nickname" placeholder="Rumuzunuz (Örn: PiyanoSever35)" />
+        <button class="btn" onclick="joinLive()">Giriş Yap</button>
+      </div>
+
+      <div id="live-main" class="hidden">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="text-muted">Katılımcı: <strong id="user-display-name" class="text-gold"></strong></span>
+            <span class="text-muted">Puan: <strong id="user-score" class="text-gold">0</strong></span>
+          </div>
+        </div>
+
+        <div id="live-status-waiting" class="card text-center" style="text-align: center; padding: 2rem;">
+          <h3 class="serif">Canlı Akış Bekleniyor</h3>
+          <p class="text-muted" style="margin-top: 0.5rem;">Sunucunun bir soru aktif etmesi bekleniyor...</p>
+        </div>
+
+        <div id="live-status-question" class="card hidden">
+          <span class="badge" id="q-performer-tag">Performans Sorusu</span>
+          <h3 id="q-text" style="margin: 0.8rem 0;">Soru Metni</h3>
+          <div id="q-options"></div>
+          <button id="btn-submit-answer" class="btn" style="margin-top: 1rem;" onclick="submitAnswer()" disabled>Cevabı Gönder</button>
+        </div>
+
+        <div id="live-status-submitted" class="card text-center hidden" style="text-align: center; padding: 2rem;">
+          <h3 class="text-gold">Cevabınız Alındı!</h3>
+          <p class="text-muted">Oylama kapanıp sonuçlar açıklandığında burada görünecektir.</p>
+        </div>
+
+        <div id="live-status-results" class="card hidden">
+          <h3 class="serif text-gold">Soru Sonuçları</h3>
+          <div id="result-stats" style="margin: 1rem 0;"></div>
+          <div id="result-explanation" class="card" style="background: rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.1);">
+            <strong>Doğru Cevap & Açıklama:</strong>
+            <p id="correct-answer-text" class="text-gold" style="margin-top: 0.3rem;"></p>
+            <p id="explanation-text" class="text-muted" style="margin-top: 0.3rem;"></p>
+          </div>
+        </div>
+
+        <div id="live-status-finalist" class="card hidden">
+          <h2 class="serif text-gold" style="text-align: center;">BÜYÜK FİNAL</h2>
+          <div id="finalist-audience-view"></div>
+        </div>
+
+        <div id="live-status-winner" class="card hidden text-center" style="text-align: center;">
+          <h1 class="serif text-gold">YARIŞMA BİRİNCİSİ</h1>
+          <h2 id="winner-name-display" style="color: #fff; margin: 1rem 0;">-</h2>
+          <div id="winner-details" class="text-muted"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-admin" class="section-page">
+      <div id="admin-login-card" class="card" style="max-width: 400px; margin: 2rem auto;">
+        <h3>Yönetici Girişi</h3>
+        <input type="password" id="admin-pass" placeholder="Yalnızca yönetici için"/>
+        <button class="btn" onclick="adminLogin()">Giriş Yap</button>
+      </div>
+
+      <div id="admin-console" class="hidden">
+        <div class="admin-tab-nav">
+          <button class="btn btn-secondary" onclick="switchAdminTab('control')">Canlı Kontrol</button>
+          <button class="btn btn-secondary" onclick="switchAdminTab('performers')">Piyanistler</button>
+          <button class="btn btn-secondary" onclick="switchAdminTab('questions')">Sorular</button>
+          <button class="btn btn-secondary" onclick="switchAdminTab('analytics')">Analizler</button>
+          <button class="btn btn-secondary" onclick="switchAdminTab('settings')">Ayarlar</button>
+        </div>
+
+        <div id="atab-control" class="admin-subtab">
+          <div class="card">
+            <h3>Canlı Akış Kontrolü</h3>
+            <label>Mevcut Sahnedeki Piyanist:</label>
+            <select id="admin-select-pianist" onchange="updateCurrentPianist()"></select>
+
+            <hr style="border-color: var(--border-gold); margin: 1rem 0;" />
+
+            <label>Aktif Soru Seç:</label>
+            <select id="admin-select-question"></select>
+            
+            <div class="admin-grid" style="margin-top: 1rem;">
+              <button class="btn" onclick="setLiveState('question')">Soruyu Yayına Al</button>
+              <button class="btn btn-secondary" onclick="setLiveState('close_voting')">Oylamayı Kapat</button>
+              <button class="btn btn-secondary" onclick="setLiveState('results')">Sonuçları Açıkla</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Final Yönetimi</h3>
+            <div class="admin-grid">
+              <button class="btn" onclick="startFinalistStage()">Finalistleri Belirle & Göster</button>
+              <button class="btn btn-secondary" onclick="activateTieBreaker()">Sayısal Eşitlik Bozucu Başlat</button>
+            </div>
+            <div id="admin-tiebreaker-controls" class="hidden" style="margin-top: 1rem; border-top: 1px dashed var(--border-gold); padding-top: 1rem;">
+              <h4>Sayısal Cevap Gir</h4>
+              <input type="number" step="any" id="admin-correct-num" placeholder="Gerçek Doğru Sayısal Değer" />
+              <button class="btn" onclick="calculateWinner()">Kazananı Hesapla ve Açıkla</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="atab-performers" class="admin-subtab hidden">
+          <div class="card">
+            <h3>Yeni Piyanist Ekle / Düzenle</h3>
+            <input type="hidden" id="p-edit-id" />
+            <input type="text" id="p-name" placeholder="Piyanist Adı" />
+            <input type="text" id="p-piece" placeholder="Eserlerin Adları" />
+            <input type="text" id="p-composer" placeholder="Besteciler" />
+            <textarea id="p-bio" placeholder="Biyografi"></textarea>
+            <textarea id="p-desc" placeholder="Eser Açıklaması"></textarea>
+            <button class="btn" onclick="savePerformer()">Piyanist Kaydet</button>
+          </div>
+          <div id="admin-pianists-list"></div>
+        </div>
+
+        <div id="atab-questions" class="admin-subtab hidden">
+          <div class="card">
+            <h3>Yeni Soru Ekle</h3>
+            <input type="text" id="q-input-text" placeholder="Soru Metni" />
+            <label>İlişkili Piyanist:</label>
+            <select id="q-input-pianist"></select>
+            <input type="text" id="q-opt-A" placeholder="Seçenek A" />
+            <input type="text" id="q-opt-B" placeholder="Seçenek B" />
+            <input type="text" id="q-opt-C" placeholder="Seçenek C" />
+            <input type="text" id="q-opt-D" placeholder="Seçenek D" />
+            <label>Doğru Seçenek:</label>
+            <select id="q-correct-opt">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select>
+            <textarea id="q-explanation" placeholder="Açıklama / İlginç Bilgi"></textarea>
+            <button class="btn" onclick="saveQuestion()">Soruyu Kaydet</button>
+          </div>
+          <div id="admin-questions-list"></div>
+        </div>
+
+        <div id="atab-analytics" class="admin-subtab hidden">
+          <div class="card">
+            <h3>Genel İstatistikler</h3>
+            <div id="analytics-overview" class="admin-grid"></div>
+          </div>
+          <div class="card">
+            <h3>Katılımcı Listesi</h3>
+            <div id="analytics-participants"></div>
+          </div>
+        </div>
+
+        <div id="atab-settings" class="admin-subtab hidden">
+          <div class="card">
+            <h3 class="text-gold">Sıfırlama Seçenekleri</h3>
+            <p class="text-muted" style="margin-bottom: 1rem;">Veri tabanını kısmi veya tam olarak sıfırlayabilirsiniz.</p>
+            <button class="btn btn-secondary" onclick="resetCompetitionData()">Yarışma Verilerini Sıfırla (Katılımcı/Puanlar)</button>
+            <button class="btn btn-danger" style="margin-top: 1rem;" onclick="resetAllData()">Tüm İçeriği Sıfırla (Piyanistler/Sorular Dahil)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_DATA = {
+      concert: { title: "Genç Parmaklar Piyano Resitali", date: "1 Eylül 2026", venue: "Güzelyurt AKM" },
+      currentPianistId: 1,
+      liveState: { status: "waiting", activeQuestionId: null, tieBreakerActive: false },
+      performers: [
+        { id: 1, name: "Ahmet Yılmaz", piece: "Nocturne Op. 9 No. 2", composer: "Frédéric Chopin", bio: "12 yaşında piyano eğitimine başlayan Ahmet, ulusal birçok yarışmada ödül almıştır.", desc: "Chopin'in en bilinen romantik eserlerinden biridir.", facts: "Eser, 1830-1832 yılları arasında bestelenmiştir." },
+        { id: 2, name: "Ayşe Kaya", piece: "Moonlight Sonata", composer: "Ludwig van Beethoven", bio: "Hacettepe Üniversitesi Devlet Konservatuvarı öğrencisi.", desc: "Duygusal derinliği yüksek klasik bir başyapıt.", facts: "Beethoven bu eseri işitme yetisini kaybetmeye başladığı dönemde yazmıştır." }
+      ],
+      questions: [
+        { id: 1, performerId: 1, text: "Chopin hangi ülkenin bağrından yetişmiş romantik dönem bestecisidir?", options: ["Polonya", "Almanya", "Fransa", "İtalya"], correct: 0, explanation: "Chopin Polonya doğumludur ve Polonya halk müziklerinden esinlenmiştir." },
+        { id: 2, performerId: 2, text: "Moonlight Sonata (Ayışığı Sonatı) kaç bölümden oluşur?", options: ["2", "3", "4", "5"], correct: 1, explanation: "Eser 3 bölümden oluşmaktadır: Adagio sostenuto, Allegretto, Presto agitato." }
+      ],
+      participants: [],
+      finalists: [],
+      winner: null
+    };
+
+    function loadData() {
+      const stored = localStorage.getItem("piano_concert_db");
+      return stored ? JSON.parse(stored) : DEFAULT_DATA;
+    }
+
+    function saveData(data) {
+      localStorage.setItem("piano_concert_db", JSON.stringify(data));
+      render();
+    }
+
+    let db = loadData();
+    let currentUser = localStorage.getItem("piano_current_user") || null;
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".section-page").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(el => el.classList.remove("active"));
+      document.getElementById("page-" + tabId).classList.add("active");
+      document.getElementById("nav-" + tabId).classList.add("active");
+      render();
+    }
+
+    function switchAdminTab(subtabId) {
+      document.querySelectorAll(".admin-subtab").forEach(el => el.classList.add("hidden"));
+      document.getElementById("atab-" + subtabId).classList.remove("hidden");
+    }
+
+    function render() {
+      const activePianist = db.performers.find(p => p.id == db.currentPianistId) || db.performers[0];
+      if (activePianist) {
+        document.getElementById("now-pianist").innerText = activePianist.name;
+        document.getElementById("now-piece").innerText = `${activePianist.piece} - ${activePianist.composer}`;
+      }
+
+      const progList = document.getElementById("program-list");
+      progList.innerHTML = db.performers.map(p => `
+        <div class="card">
+          <h3 class="text-gold">${p.name}</h3>
+          <p><strong>Eser:</strong> ${p.piece} (${p.composer})</p>
+          <p class="text-muted" style="margin-top:0.5rem;">${p.desc}</p>
+        </div>
+      `).join("");
+
+      const pianistsList = document.getElementById("pianists-list");
+      pianistsList.innerHTML = db.performers.map(p => `
+        <div class="card">
+          <h3>${p.name}</h3>
+          <p class="text-gold">${p.piece}</p>
+          <p style="margin-top:0.5rem;">${p.bio}</p>
+          <p class="text-muted" style="margin-top:0.5rem;"><em>İlginç Bilgi: ${p.facts}</em></p>
+        </div>
+      `).join("");
+
+      renderLiveExperience();
+      renderAdminSelects();
+    }
+
+    function joinLive() {
+      const name = document.getElementById("player-nickname").value.trim();
+      if (!name) return alert("Lütfen geçerli bir isim girin.");
+      
+      currentUser = name;
+      localStorage.setItem("piano_current_user", currentUser);
+
+      let p = db.participants.find(x => x.name === currentUser);
+      if (!p) {
+        db.participants.push({ name: currentUser, score: 0, answers: {}, finalAnswer: null });
+        saveData(db);
+      }
+      render();
+    }
+
+    function renderLiveExperience() {
+      if (!currentUser) {
+        document.getElementById("live-join").classList.remove("hidden");
+        document.getElementById("live-main").classList.add("hidden");
+        return;
+      }
+
+      document.getElementById("live-join").classList.add("hidden");
+      document.getElementById("live-main").classList.remove("hidden");
+      document.getElementById("user-display-name").innerText = currentUser;
+
+      const participant = db.participants.find(p => p.name === currentUser);
+      if (participant) {
+        document.getElementById("user-score").innerText = participant.score;
+      }
+
+      ["waiting", "question", "submitted", "results", "finalist", "winner"].forEach(s => {
+        document.getElementById("live-status-" + s).classList.add("hidden");
+      });
+
+      const state = db.liveState.status;
+
+      if (state === "waiting") {
+        document.getElementById("live-status-waiting").classList.remove("hidden");
+      } else if (state === "question") {
+        const q = db.questions.find(x => x.id == db.liveState.activeQuestionId);
+        if (!q) return;
+
+        if (participant && participant.answers[q.id] !== undefined) {
+          document.getElementById("live-status-submitted").classList.remove("hidden");
+        } else {
+          document.getElementById("live-status-question").classList.remove("hidden");
+          document.getElementById("q-text").innerText = q.text;
+          
+          const optionsDiv = document.getElementById("q-options");
+          optionsDiv.innerHTML = q.options.map((opt, idx) => `
+            <div class="poll-option" onclick="selectOption(${idx})" id="opt-${idx}">
+              <span>${String.fromCharCode(65 + idx)}) ${opt}</span>
+            </div>
+          `).join("");
+        }
+      } else if (state === "results") {
+        document.getElementById("live-status-results").classList.remove("hidden");
+        renderResultsView();
+      } else if (state === "finalist") {
+        document.getElementById("live-status-finalist").classList.remove("hidden");
+        renderFinalistView();
+      } else if (state === "winner") {
+        document.getElementById("live-status-winner").classList.remove("hidden");
+        document.getElementById("winner-name-display").innerText = db.winner ? db.winner.name : "-";
+      }
+    }
+
+    let selectedOptionIndex = null;
+    function selectOption(index) {
+      selectedOptionIndex = index;
+      document.querySelectorAll(".poll-option").forEach((el, idx) => {
+        el.classList.toggle("selected", idx === index);
+      });
+      document.getElementById("btn-submit-answer").disabled = false;
+    }
+
+    function submitAnswer() {
+      if (selectedOptionIndex === null) return;
+      const qId = db.liveState.activeQuestionId;
+      const q = db.questions.find(x => x.id == qId);
+      const participant = db.participants.find(p => p.name === currentUser);
+
+      if (participant && participant.answers[qId] === undefined) {
+        participant.answers[qId] = selectedOptionIndex;
+        if (selectedOptionIndex === q.correct) {
+          participant.score += 10;
+        }
+        saveData(db);
+      }
+    }
+
+    function renderResultsView() {
+      const q = db.questions.find(x => x.id == db.liveState.activeQuestionId);
+      if (!q) return;
+
+      let totalVotes = 0;
+      let counts = [0, 0, 0, 0];
+      db.participants.forEach(p => {
+        if (p.answers[q.id] !== undefined) {
+          counts[p.answers[q.id]]++;
+          totalVotes++;
+        }
+      });
+
+      const statsDiv = document.getElementById("result-stats");
+      statsDiv.innerHTML = q.options.map((opt, idx) => {
+        const count = counts[idx];
+        const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+        return `
+          <div style="margin-bottom:0.8rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+              <span>${opt}</span>
+              <span class="text-gold">${pct}% (${count})</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("correct-answer-text").innerText = `${String.fromCharCode(65 + q.correct)}) ${q.options[q.correct]}`;
+      document.getElementById("explanation-text").innerText = q.explanation || "";
+    }
+
+    function renderFinalistView() {
+      const container = document.getElementById("finalist-audience-view");
+      const isFinalist = db.finalists.some(f => f.name === currentUser);
+
+      let html = `<p style="text-align:center; margin-bottom: 1rem;">Finalistler:</p>
+        <ul style="list-style:none; text-align:center; margin-bottom: 1.5rem;">
+          ${db.finalists.map(f => `<li class="text-gold" style="font-size:1.2rem; font-weight:bold;">${f.name}</li>`).join("")}
+        </ul>`;
+
+      if (isFinalist && db.liveState.tieBreakerActive) {
+        html += `
+          <div class="card" style="border-color: var(--gold-primary);">
+            <h4>Final Sayısal Soru</h4>
+            <p class="text-muted">Tahmini cevabınızı giriniz:</p>
+            <input type="number" step="any" id="final-num-input" placeholder="Örn: 35.5" />
+            <button class="btn" onclick="submitFinalAnswer()">Gönder</button>
+          </div>
+        `;
+      } else if (!isFinalist) {
+        html += `<p class="text-muted" style="text-align:center;">Finalistler son soruya cevap verirken lütfen bekleyin.</p>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function submitFinalAnswer() {
+      const val = parseFloat(document.getElementById("final-num-input").value);
+      if (isNaN(val)) return alert("Geçerli bir sayı girin.");
+
+      const p = db.participants.find(x => x.name === currentUser);
+      if (p) {
+        p.finalAnswer = val;
+        saveData(db);
+        alert("Final cevabınız kaydedildi!");
+      }
+    }
+
+    function adminLogin() {
+      const pass = document.getElementById("admin-pass").value;
+      if (pass === "admin123") {
+        document.getElementById("admin-login-card").classList.add("hidden");
+        document.getElementById("admin-console").classList.remove("hidden");
+        renderAnalytics();
+      } else {
+        alert("Hatalı Şifre!");
+      }
+    }
+
+    function renderAdminSelects() {
+      const pSel = document.getElementById("admin-select-pianist");
+      if (pSel) {
+        pSel.innerHTML = db.performers.map(p => `<option value="${p.id}" ${p.id == db.currentPianistId ? "selected" : ""}>${p.name} - ${p.piece}</option>`).join("");
+      }
+
+      const qSel = document.getElementById("admin-select-question");
+      if (qSel) {
+        qSel.innerHTML = db.questions.map(q => `<option value="${q.id}" ${q.id == db.liveState.activeQuestionId ? "selected" : ""}>Soru #${q.id}: ${q.text.substring(0, 30)}...</option>`).join("");
+      }
+
+      const qpSel = document.getElementById("q-input-pianist");
+      if (qpSel) {
+        qpSel.innerHTML = db.performers.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+      }
+    }
+
+    function updateCurrentPianist() {
+      db.currentPianistId = document.getElementById("admin-select-pianist").value;
+      saveData(db);
+    }
+
+    function setLiveState(status) {
+      db.liveState.status = status;
+      if (status === "question") {
+        db.liveState.activeQuestionId = document.getElementById("admin-select-question").value;
+      }
+      saveData(db);
+    }
+
+    function savePerformer() {
+      const name = document.getElementById("p-name").value;
+      const piece = document.getElementById("p-piece").value;
+      const composer = document.getElementById("p-composer").value;
+      const bio = document.getElementById("p-bio").value;
+      const desc = document.getElementById("p-desc").value;
+
+      if (!name || !piece) return alert("Piyanist ismi ve Eser zorunludur.");
+
+      db.performers.push({ id: Date.now(), name, piece, composer, bio, desc, facts: "" });
+      saveData(db);
+      alert("Piyanist eklendi.");
+    }
+
+    function saveQuestion() {
+      const text = document.getElementById("q-input-text").value;
+      const performerId = document.getElementById("q-input-pianist").value;
+      const options = [
+        document.getElementById("q-opt-A").value,
+        document.getElementById("q-opt-B").value,
+        document.getElementById("q-opt-C").value,
+        document.getElementById("q-opt-D").value
+      ];
+      const correct = parseInt(document.getElementById("q-correct-opt").value);
+      const explanation = document.getElementById("q-explanation").value;
+
+      if (!text || options.some(o => !o)) return alert("Tüm soru alanlarını doldurunuz.");
+
+      db.questions.push({ id: Date.now(), performerId, text, options, correct, explanation });
+      saveData(db);
+      alert("Soru eklendi.");
+    }
+
+    function startFinalistStage() {
+      if (db.participants.length === 0) return alert("Katılımcı bulunmuyor.");
+      
+      let maxScore = -1;
+      db.participants.forEach(p => { if (p.score > maxScore) maxScore = p.score; });
+      
+      db.finalists = db.participants.filter(p => p.score === maxScore);
+      db.liveState.status = "finalist";
+      db.liveState.tieBreakerActive = false;
+      saveData(db);
+    }
+
+    function activateTieBreaker() {
+      db.liveState.tieBreakerActive = true;
+      document.getElementById("admin-tiebreaker-controls").classList.remove("hidden");
+      saveData(db);
+    }
+
+    function calculateWinner() {
+      const correctTarget = parseFloat(document.getElementById("admin-correct-num").value);
+      if (isNaN(correctTarget)) return alert("Geçerli bir doğru cevap girin.");
+
+      let bestDiff = Infinity;
+      let winner = null;
+
+      db.finalists.forEach(f => {
+        const p = db.participants.find(x => x.name === f.name);
+        if (p && p.finalAnswer !== null) {
+          const diff = Math.abs(p.finalAnswer - correctTarget);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            winner = p;
+          }
+        }
+      });
+
+      if (winner) {
+        db.winner = winner;
+        db.liveState.status = "winner";
+        saveData(db);
+      } else {
+        alert("Finalistlerden henüz cevap alınamadı.");
+      }
+    }
+
+    function renderAnalytics() {
+      const totalP = db.participants.length;
+      let totalAnswers = 0;
+      db.participants.forEach(p => totalAnswers += Object.keys(p.answers).length);
+
+      document.getElementById("analytics-overview").innerHTML = `
+        <div class="card"><span class="text-muted">Toplam Katılımcı</span><h3>${totalP}</h3></div>
+        <div class="card"><span class="text-muted">Verilen Cevaplar</span><h3>${totalAnswers}</h3></div>
+      `;
+
+      document.getElementById("analytics-participants").innerHTML = `
+        <table style="width:100%; text-align:left; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border-gold);">
+              <th style="padding:0.5rem;">İsim</th>
+              <th>Puan</th>
+              <th>Final Cevabı</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${db.participants.map(p => `
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <td style="padding:0.5rem;">${p.name}</td>
+                <td>${p.score}</td>
+                <td>${p.finalAnswer !== null ? p.finalAnswer : "-"}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function resetCompetitionData() {
+      if (confirm("Yarışmacı puanları ve katılım verileri sıfırlanacaktır. Emin misiniz?")) {
+        db.participants = [];
+        db.finalists = [];
+        db.winner = null;
+        db.liveState = { status: "waiting", activeQuestionId: null, tieBreakerActive: false };
+        saveData(db);
+        alert("Yarışma verileri sıfırlandı.");
+      }
+    }
+
+    function resetAllData() {
+      if (confirm("TÜM VERİLER (Piyanistler ve sorular dahil) silinecek! Onaylıyor musunuz?")) {
+        localStorage.removeItem("piano_concert_db");
+        db = DEFAULT_DATA;
+        saveData(db);
+        alert("Tüm veri tabanı varsayılan moda döndürüldü.");
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
+
