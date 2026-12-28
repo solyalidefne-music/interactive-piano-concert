@@ -566,18 +566,26 @@ function startQuestionTimer(questionId) {
 
       const state = db.liveState.status;
 
-      if (state === "waiting") {
+            if (state === "waiting") {
         document.getElementById("live-status-waiting").classList.remove("hidden");
       } else if (state === "question") {
         const q = db.questions.find(x => x.id == db.liveState.activeQuestionId);
-        if (!q) return;
+        if (!q) {
+          stopQuestionTimer();
+          return;
+        }
 
         if (participant && participant.answers[q.id] !== undefined) {
+          stopQuestionTimer();
           document.getElementById("live-status-submitted").classList.remove("hidden");
         } else {
           document.getElementById("live-status-question").classList.remove("hidden");
           document.getElementById("q-text").innerText = q.text;
-          
+
+          if (activeTimerQuestionId !== q.id || !questionTimerInterval) {
+            startQuestionTimer(q.id);
+          }
+
           const optionsDiv = document.getElementById("q-options");
           optionsDiv.innerHTML = q.options.map((opt, idx) => `
             <div class="poll-option" onclick="selectOption(${idx})" id="opt-${idx}">
