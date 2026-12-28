@@ -8,9 +8,9 @@
     :root {
       --bg-dark: #0a0608;
       --bg-card: rgba(10, 7, 10, 0.25);
---bg-card-hover: rgba(25, 14, 20, 0.38);
---accent-burgundy: rgba(74, 14, 23, 0.55);
---accent-plum: rgba(42, 8, 21, 0.35);
+      --bg-card-hover: rgba(25, 14, 20, 0.38);
+      --accent-burgundy: rgba(74, 14, 23, 0.55);
+      --accent-plum: rgba(42, 8, 21, 0.35);
       --gold-primary: #f3ce5c;
       --gold-light: #fff3c4;
       --gold-glow: rgba(243, 206, 92, 0.4);
@@ -23,7 +23,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    
+
     body {
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -32,8 +32,7 @@
       flex-direction: column;
       overflow-x: hidden;
       background-color: var(--bg-dark);
-      /* Full-bleed immersive environment with subtle gradient overlay for legibility */
-      background-image: 
+      background-image:
         linear-gradient(
           to bottom,
           rgba(10, 6, 8, 0.25) 0%,
@@ -47,12 +46,24 @@
       background-attachment: fixed;
     }
 
-    /* Typography */
     h1, h2, h3, .serif { font-family: var(--font-serif); }
-    h1 { font-size: 2.5rem; color: var(--gold-primary); text-align: center; margin-bottom: 0.5rem; text-shadow: 0 0 15px var(--gold-glow); letter-spacing: 0.5px; }
-    h2 { font-size: 1.6rem; color: var(--gold-light); margin-bottom: 1.2rem; border-bottom: 1px solid var(--border-gold); padding-bottom: 0.5rem; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    h1 {
+      font-size: 2.5rem;
+      color: var(--gold-primary);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 15px var(--gold-glow);
+      letter-spacing: 0.5px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 0.5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
 
-    /* Layout & Components */
     header {
       background: rgba(12, 7, 10, 0.5);
       border-bottom: 1px solid var(--border-gold);
@@ -93,7 +104,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Translucent Glassmorphism Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
@@ -105,18 +115,14 @@
       -webkit-backdrop-filter: blur(10px);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
-    .card:hover {
-      border-color: rgba(243, 206, 92, 0.5);
-    }
+    .card:hover { border-color: rgba(243, 206, 92, 0.5); }
 
-    /* Hero Section */
     .piano-hero {
-  text-align: center;
-  padding: 3rem 1.5rem;
-  position: relative;
-  background: transparent !important;
-  border-radius: 16px;
-}
+      text-align: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      background: transparent;
+      border-radius: 16px;
       border: 1px solid var(--border-gold);
       margin-bottom: 1.8rem;
       backdrop-filter: blur(8px);
@@ -130,10 +136,23 @@
       margin: 1.8rem auto 0;
       max-width: 250px;
     }
-    .key { width: 15px; height: 100%; background: #ffffff; border: 1px solid #111; border-radius: 0 0 3px 3px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-    .key.black { width: 11px; height: 60%; background: #111; margin: 0 -5.5px; z-index: 2; box-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+    .key {
+      width: 15px;
+      height: 100%;
+      background: #ffffff;
+      border: 1px solid #111;
+      border-radius: 0 0 3px 3px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    .key.black {
+      width: 11px;
+      height: 60%;
+      background: #111;
+      margin: 0 -5.5px;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
 
-    /* Buttons & Inputs */
     .btn {
       background: linear-gradient(135deg, var(--gold-primary) 0%, #d4a027 100%);
       color: #0d0608;
@@ -148,15 +167,24 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.3);
       transition: all 0.2s ease;
     }
-    .btn:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 0 15px var(--gold-glow); }
+    .btn:hover:not(:disabled) {
+      opacity: 0.95;
+      transform: translateY(-1px);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-secondary {
       background: rgba(15, 8, 12, 0.5);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
       backdrop-filter: blur(4px);
     }
-    .btn-danger { background: var(--accent-burgundy); color: #fff; border: 1px solid rgba(255,100,100,0.3); }
-    
+    .btn-danger {
+      background: var(--accent-burgundy);
+      color: #fff;
+      border: 1px solid rgba(255,100,100,0.3);
+    }
+
     input, select, textarea {
       width: 100%;
       padding: 0.75rem;
@@ -175,7 +203,6 @@
       box-shadow: 0 0 8px var(--gold-glow);
     }
 
-    /* Live Experience UI */
     .poll-option {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border-gold);
@@ -191,16 +218,33 @@
     }
     .poll-option:hover { background: var(--bg-card-hover); border-color: var(--gold-primary); }
     .poll-option.selected { border-color: var(--gold-primary); background: rgba(243, 206, 92, 0.25); }
-    .progress-bar { height: 10px; background: rgba(0,0,0,0.4); border-radius: 5px; overflow: hidden; margin-top: 6px; border: 1px solid rgba(255,255,255,0.1); }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-primary), var(--gold-light)); width: 0%; transition: width 0.5s ease; }
+    .progress-bar {
+      height: 10px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-primary), var(--gold-light));
+      width: 0%;
+      transition: width 0.5s ease;
+    }
 
-    /* Admin Styles */
     .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
     .admin-tab-nav { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1rem; }
     .admin-tab-nav button { white-space: nowrap; font-size: 0.8rem; }
-    .badge { background: var(--accent-burgundy); padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; color: var(--gold-light); border: 1px solid var(--border-gold); }
+    .badge {
+      background: var(--accent-burgundy);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
 
-    /* Utilities */
     .text-gold { color: var(--gold-primary); text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
     .text-muted { color: var(--text-muted); font-size: 0.9rem; }
     .hidden { display: none !important; }
@@ -223,7 +267,7 @@
     <section id="page-home" class="section-page active">
       <div class="piano-hero">
         <h1 id="home-title" class="serif">Kurtuluş Lisesi İnteraktif Piyano Resitali</h1>
-        <p class="text-gold" id="home-meta">28 Aralık 2026 | Kurtuluş lisesi </p>
+        <p class="text-gold" id="home-meta">28 Aralık 2026 | Kurtuluş Lisesi</p>
         <p style="margin-top: 1rem;" id="home-intro">Klasik müziğin büyüsünü canlı yarışma heyecanıyla buluşturan dijital konser deneyimine hoş geldiniz.</p>
         <div class="piano-keys">
           <div class="key"></div><div class="key black"></div><div class="key"></div><div class="key black"></div><div class="key"></div><div class="key"></div><div class="key black"></div><div class="key"></div><div class="key black"></div><div class="key"></div><div class="key black"></div><div class="key"></div>
@@ -268,9 +312,9 @@
           </div>
         </div>
 
-        <div id="live-status-waiting" class="card text-center" style="text-align: center; padding: 2rem;">
+        <div id="live-status-waiting" class="card" style="text-align: center; padding: 2rem;">
           <h3 class="serif">Canlı Akış Bekleniyor</h3>
-          <p class="text-muted" style="margin-top: 0.5rem;">Sunucunun bir soru aktif etmesi bekleniyor...</p>
+          <p class="text-muted" id="waiting-subtext" style="margin-top: 0.5rem;">Sunucunun bir soru aktif etmesi bekleniyor...</p>
         </div>
 
         <div id="live-status-question" class="card hidden">
@@ -281,7 +325,7 @@
           <button id="btn-submit-answer" class="btn" style="margin-top: 1rem;" onclick="submitAnswer()" disabled>Cevabı Gönder</button>
         </div>
 
-        <div id="live-status-submitted" class="card text-center hidden" style="text-align: center; padding: 2rem;">
+        <div id="live-status-submitted" class="card hidden" style="text-align: center; padding: 2rem;">
           <h3 class="text-gold">Cevabınız Alındı!</h3>
           <p class="text-muted">Oylama kapanıp sonuçlar açıklandığında burada görünecektir.</p>
         </div>
@@ -301,7 +345,7 @@
           <div id="finalist-audience-view"></div>
         </div>
 
-        <div id="live-status-winner" class="card hidden text-center" style="text-align: center;">
+        <div id="live-status-winner" class="card hidden" style="text-align: center;">
           <h1 class="serif text-gold">YARIŞMA BİRİNCİSİ</h1>
           <h2 id="winner-name-display" style="color: #fff; margin: 1rem 0;">-</h2>
           <div id="winner-details" class="text-muted"></div>
@@ -312,7 +356,7 @@
     <section id="page-admin" class="section-page">
       <div id="admin-login-card" class="card" style="max-width: 400px; margin: 2rem auto;">
         <h3>Yönetici Girişi</h3>
-        <input type="password" id="admin-pass" placeholder="Yalnızca yönetici için"/>
+        <input type="password" id="admin-pass" placeholder="Yalnızca yönetici için" />
         <button class="btn" onclick="adminLogin()">Giriş Yap</button>
       </div>
 
@@ -335,7 +379,7 @@
 
             <label>Aktif Soru Seç:</label>
             <select id="admin-select-question"></select>
-            
+
             <div class="admin-grid" style="margin-top: 1rem;">
               <button class="btn" onclick="setLiveState('question')">Soruyu Yayına Al</button>
               <button class="btn btn-secondary" onclick="setLiveState('close_voting')">Oylamayı Kapat</button>
@@ -359,8 +403,7 @@
 
         <div id="atab-performers" class="admin-subtab hidden">
           <div class="card">
-            <h3>Yeni Piyanist Ekle / Düzenle</h3>
-            <input type="hidden" id="p-edit-id" />
+            <h3>Yeni Piyanist Ekle</h3>
             <input type="text" id="p-name" placeholder="Piyanist Adı" />
             <input type="text" id="p-piece" placeholder="Eserlerin Adları" />
             <input type="text" id="p-composer" placeholder="Besteciler" />
@@ -418,16 +461,61 @@
   </main>
 
   <script>
+    // Optional: Paste a Firebase Realtime Database root URL (without trailing slash)
+    // to sync across different devices (e.g., iPad admin -> student phones).
+    // Leave empty ("") for local browser storage + tab polling.
+    const FIREBASE_DB_URL = "";
+
     const DEFAULT_DATA = {
-      concert: { title: "Kurtuluş Lisesi İnteraktif Piyano Resitali", date: "1 Eylül 2026", venue: "Güzelyurt AKM" },
-      currentPianistId: 1,    liveState: { status: "waiting", activeQuestionId: null, tieBreakerActive: false, questionStartedAt: null },
+      concert: {
+        title: "Kurtuluş Lisesi İnteraktif Piyano Resitali",
+        date: "28 Aralık 2026",
+        venue: "Kurtuluş Lisesi"
+      },
+      currentPianistId: 1,
+      liveState: {
+        status: "waiting",
+        activeQuestionId: null,
+        tieBreakerActive: false,
+        questionStartedAt: null
+      },
       performers: [
-        { id: 1, name: "Defne Solyalı", piece: "Kara Sevda-Anlatamam, Turkish March", composer: "Toygar Işıklı, Mozart" },
-        { id: 2, name: "Deniz ", piece: "Nocturne No:20, Bella Ciao, Love Story", composer: "Chopin,-, Francis Lai" }
+        {
+          id: 1,
+          name: "Defne Solyalı",
+          piece: "Kara Sevda-Anlatamam, Turkish March",
+          composer: "Toygar Işıklı, Mozart",
+          bio: "",
+          desc: "",
+          facts: ""
+        },
+        {
+          id: 2,
+          name: "Deniz",
+          piece: "Nocturne No:20, Bella Ciao, Love Story",
+          composer: "Chopin, -, Francis Lai",
+          bio: "",
+          desc: "",
+          facts: ""
+        }
       ],
       questions: [
-        { id: 1, performerId: 1, text: "Chopin hangi ülkenin bağrından yetişmiş romantik dönem bestecisidir?", options: ["Polonya", "Almanya", "Fransa", "İtalya"], correct: 0, explanation: "Chopin Polonya doğumludur ve Polonya halk müziklerinden esinlenmiştir." },
-        { id: 2, performerId: 2, text: "Moonlight Sonata (Ayışığı Sonatı) kaç bölümden oluşur?", options: ["2", "3", "4", "5"], correct: 1, explanation: "Eser 3 bölümden oluşmaktadır: Adagio sostenuto, Allegretto, Presto agitato." }
+        {
+          id: 1,
+          performerId: 1,
+          text: "Chopin hangi ülkenin bağrından yetişmiş romantik dönem bestecisidir?",
+          options: ["Polonya", "Almanya", "Fransa", "İtalya"],
+          correct: 0,
+          explanation: "Chopin Polonya doğumludur ve Polonya halk müziklerinden esinlenmiştir."
+        },
+        {
+          id: 2,
+          performerId: 2,
+          text: "Moonlight Sonata (Ayışığı Sonatı) kaç bölümden oluşur?",
+          options: ["2", "3", "4", "5"],
+          correct: 1,
+          explanation: "Eser 3 bölümden oluşmaktadır: Adagio sostenuto, Allegretto, Presto agitato."
+        }
       ],
       participants: [],
       finalists: [],
@@ -435,62 +523,98 @@
     };
 
     function loadData() {
-      const stored = localStorage.getItem("piano_concert_db");
-      return stored ? JSON.parse(stored) : DEFAULT_DATA;
+      try {
+        const stored = localStorage.getItem("piano_concert_db");
+        return stored ? JSON.parse(stored) : structuredClone(DEFAULT_DATA);
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    async function pushCloudData(data) {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        await fetch(`${FIREBASE_DB_URL}/piano_concert_db.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+      } catch (err) {
+        console.warn("Cloud sync write failed:", err);
+      }
+    }
+
+    async function pullCloudData() {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/piano_concert_db.json`, { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.liveState) {
+          localStorage.setItem("piano_concert_db", JSON.stringify(remote));
+          db = remote;
+          render();
+        }
+      } catch (err) {
+        console.warn("Cloud sync read failed:", err);
+      }
     }
 
     function saveData(data) {
       localStorage.setItem("piano_concert_db", JSON.stringify(data));
+      pushCloudData(data);
       render();
     }
 
     let db = loadData();
     let currentUser = localStorage.getItem("piano_current_user") || null;
+    let selectedOptionIndex = null;
+    let lastRenderedQuestionId = null;
 
-const QUESTION_SECONDS = 20;
-let questionTimerInterval = null;
-let questionTimeLeft = QUESTION_SECONDS;
-let activeTimerQuestionId = null;
+    const QUESTION_SECONDS = 20;
+    let questionTimerInterval = null;
+    let questionTimeLeft = QUESTION_SECONDS;
+    let activeTimerQuestionId = null;
 
-function stopQuestionTimer() {
-  if (questionTimerInterval) {
-    clearInterval(questionTimerInterval);
-    questionTimerInterval = null;
-  }
-  activeTimerQuestionId = null;
-}
-
-function startQuestionTimer(questionId) {
-  stopQuestionTimer();
-  activeTimerQuestionId = questionId;
-
-  if (!db.liveState.questionStartedAt) {
-    db.liveState.questionStartedAt = Date.now();
-    localStorage.setItem("piano_concert_db", JSON.stringify(db));
-  }
-
-  function updateCountdown() {
-    const elapsedSeconds = Math.floor((Date.now() - db.liveState.questionStartedAt) / 1000);
-    questionTimeLeft = Math.max(0, QUESTION_SECONDS - elapsedSeconds);
-
-    const el = document.getElementById("q-timer");
-    if (el) el.innerText = `Kalan Süre: ${questionTimeLeft}s`;
-
-    if (questionTimeLeft <= 0) {
-      stopQuestionTimer();
-      const participant = db.participants.find(p => p.name === currentUser);
-      if (participant && participant.answers[questionId] === undefined) {
-        participant.answers[questionId] = null;
-        selectedOptionIndex = null;
-        saveData(db);
+    function stopQuestionTimer() {
+      if (questionTimerInterval) {
+        clearInterval(questionTimerInterval);
+        questionTimerInterval = null;
       }
+      activeTimerQuestionId = null;
     }
-  }
 
-  updateCountdown();
-  questionTimerInterval = setInterval(updateCountdown, 500);
-}
-    
+    function startQuestionTimer(questionId) {
+      stopQuestionTimer();
+      activeTimerQuestionId = questionId;
+
+      if (!db.liveState.questionStartedAt) {
+        db.liveState.questionStartedAt = Date.now();
+        localStorage.setItem("piano_concert_db", JSON.stringify(db));
+      }
+
+      function updateCountdown() {
+        const elapsedSeconds = Math.floor((Date.now() - db.liveState.questionStartedAt) / 1000);
+        questionTimeLeft = Math.max(0, QUESTION_SECONDS - elapsedSeconds);
+
+        const el = document.getElementById("q-timer");
+        if (el) el.innerText = `Kalan Süre: ${questionTimeLeft}s`;
+
+        if (questionTimeLeft <= 0) {
+          stopQuestionTimer();
+          const participant = db.participants.find(p => p.name === currentUser);
+          if (participant && participant.answers[questionId] === undefined) {
+            participant.answers[questionId] = null;
+            selectedOptionIndex = null;
+            saveData(db);
+          }
+        }
+      }
+
+      updateCountdown();
+      questionTimerInterval = setInterval(updateCountdown, 500);
+    }
+
     function switchTab(tabId) {
       document.querySelectorAll(".section-page").forEach(el => el.classList.remove("active"));
       document.querySelectorAll("nav button").forEach(el => el.classList.remove("active"));
@@ -502,9 +626,15 @@ function startQuestionTimer(questionId) {
     function switchAdminTab(subtabId) {
       document.querySelectorAll(".admin-subtab").forEach(el => el.classList.add("hidden"));
       document.getElementById("atab-" + subtabId).classList.remove("hidden");
+      if (subtabId === "analytics") renderAnalytics();
     }
 
     function render() {
+      if (db.concert) {
+        document.getElementById("home-title").innerText = db.concert.title || "";
+        document.getElementById("home-meta").innerText = `${db.concert.date || ""} | ${db.concert.venue || ""}`;
+      }
+
       const activePianist = db.performers.find(p => p.id == db.currentPianistId) || db.performers[0];
       if (activePianist) {
         document.getElementById("now-pianist").innerText = activePianist.name;
@@ -516,11 +646,11 @@ function startQuestionTimer(questionId) {
         <div class="card">
           <h3 class="text-gold">${p.name}</h3>
           <p><strong>Eser:</strong> ${p.piece} (${p.composer})</p>
-          <p class="text-muted" style="margin-top:0.5rem;">${p.desc}</p>
+          <p class="text-muted" style="margin-top:0.5rem;">${p.desc || ""}</p>
         </div>
       `).join("");
 
-            const pianistsList = document.getElementById("pianists-list");
+      const pianistsList = document.getElementById("pianists-list");
       pianistsList.innerHTML = db.performers.map(p => `
         <div class="card">
           <h3>${p.name || "-"}</h3>
@@ -529,14 +659,18 @@ function startQuestionTimer(questionId) {
           <p class="text-muted" style="margin-top:0.5rem;"><em>İlginç Bilgi: ${p.facts || "-"}</em></p>
         </div>
       `).join("");
+
       renderLiveExperience();
       renderAdminSelects();
+      if (!document.getElementById("atab-analytics").classList.contains("hidden")) {
+        renderAnalytics();
+      }
     }
 
     function joinLive() {
       const name = document.getElementById("player-nickname").value.trim();
       if (!name) return alert("Lütfen geçerli bir isim girin.");
-      
+
       currentUser = name;
       localStorage.setItem("piano_current_user", currentUser);
 
@@ -544,8 +678,9 @@ function startQuestionTimer(questionId) {
       if (!p) {
         db.participants.push({ name: currentUser, score: 0, answers: {}, finalAnswer: null });
         saveData(db);
+      } else {
+        render();
       }
-      render();
     }
 
     function renderLiveExperience() {
@@ -560,22 +695,29 @@ function startQuestionTimer(questionId) {
       document.getElementById("user-display-name").innerText = currentUser;
 
       const participant = db.participants.find(p => p.name === currentUser);
-      if (participant) {
-        document.getElementById("user-score").innerText = participant.score;
-      }
+      document.getElementById("user-score").innerText = participant ? participant.score : 0;
 
       ["waiting", "question", "submitted", "results", "finalist", "winner"].forEach(s => {
         document.getElementById("live-status-" + s).classList.add("hidden");
       });
 
       const state = db.liveState.status;
+      const waitingSub = document.getElementById("waiting-subtext");
 
-            if (state === "waiting") {
+      if (state === "waiting") {
+        stopQuestionTimer();
+        if (waitingSub) waitingSub.innerText = "Sunucunun bir soru aktif etmesi bekleniyor...";
+        document.getElementById("live-status-waiting").classList.remove("hidden");
+      } else if (state === "close_voting") {
+        stopQuestionTimer();
+        if (waitingSub) waitingSub.innerText = "Oylama kapatıldı. Sonuçlar bekleniyor...";
         document.getElementById("live-status-waiting").classList.remove("hidden");
       } else if (state === "question") {
         const q = db.questions.find(x => x.id == db.liveState.activeQuestionId);
         if (!q) {
           stopQuestionTimer();
+          if (waitingSub) waitingSub.innerText = "Aktif soru bulunamadı...";
+          document.getElementById("live-status-waiting").classList.remove("hidden");
           return;
         }
 
@@ -586,32 +728,41 @@ function startQuestionTimer(questionId) {
           document.getElementById("live-status-question").classList.remove("hidden");
           document.getElementById("q-text").innerText = q.text;
 
+          if (lastRenderedQuestionId !== q.id) {
+            selectedOptionIndex = null;
+            lastRenderedQuestionId = q.id;
+            document.getElementById("btn-submit-answer").disabled = true;
+          }
+
           if (activeTimerQuestionId !== q.id || !questionTimerInterval) {
             startQuestionTimer(q.id);
           }
 
           const optionsDiv = document.getElementById("q-options");
           optionsDiv.innerHTML = q.options.map((opt, idx) => `
-            <div class="poll-option" onclick="selectOption(${idx})" id="opt-${idx}">
+            <div class="poll-option ${selectedOptionIndex === idx ? "selected" : ""}" onclick="selectOption(${idx})" id="opt-${idx}">
               <span>${String.fromCharCode(65 + idx)}) ${opt}</span>
             </div>
           `).join("");
         }
       } else if (state === "results") {
+        stopQuestionTimer();
         document.getElementById("live-status-results").classList.remove("hidden");
         renderResultsView();
       } else if (state === "finalist") {
+        stopQuestionTimer();
         document.getElementById("live-status-finalist").classList.remove("hidden");
         renderFinalistView();
       } else if (state === "winner") {
+        stopQuestionTimer();
         document.getElementById("live-status-winner").classList.remove("hidden");
         document.getElementById("winner-name-display").innerText = db.winner ? db.winner.name : "-";
       } else {
         stopQuestionTimer();
+        document.getElementById("live-status-waiting").classList.remove("hidden");
       }
     }
 
-    let selectedOptionIndex = null;
     function selectOption(index) {
       selectedOptionIndex = index;
       document.querySelectorAll(".poll-option").forEach((el, idx) => {
@@ -624,14 +775,20 @@ function startQuestionTimer(questionId) {
       if (selectedOptionIndex === null) return;
       const qId = db.liveState.activeQuestionId;
       const q = db.questions.find(x => x.id == qId);
-      const participant = db.participants.find(p => p.name === currentUser);
+      let participant = db.participants.find(p => p.name === currentUser);
+
+      if (!participant && currentUser) {
+        participant = { name: currentUser, score: 0, answers: {}, finalAnswer: null };
+        db.participants.push(participant);
+      }
 
       if (participant && participant.answers[qId] === undefined) {
         participant.answers[qId] = selectedOptionIndex;
-        if (selectedOptionIndex === q.correct) {
+        if (q && selectedOptionIndex === q.correct) {
           participant.score += 10;
         }
-              stopQuestionTimer();
+        selectedOptionIndex = null;
+        stopQuestionTimer();
         saveData(db);
       }
     }
@@ -641,7 +798,7 @@ function startQuestionTimer(questionId) {
       if (!q) return;
 
       let totalVotes = 0;
-            let counts = [0, 0, 0, 0];
+      let counts = [0, 0, 0, 0];
       db.participants.forEach(p => {
         if (typeof p.answers[q.id] === "number") {
           counts[p.answers[q.id]]++;
@@ -726,7 +883,8 @@ function startQuestionTimer(questionId) {
 
       const qSel = document.getElementById("admin-select-question");
       if (qSel) {
-        qSel.innerHTML = db.questions.map(q => `<option value="${q.id}" ${q.id == db.liveState.activeQuestionId ? "selected" : ""}>Soru #${q.id}: ${q.text.substring(0, 30)}...</option>`).join("");
+        const selectedQ = db.liveState.activeQuestionId || (db.questions[0] ? db.questions[0].id : "");
+        qSel.innerHTML = db.questions.map(q => `<option value="${q.id}" ${q.id == selectedQ ? "selected" : ""}>Soru #${q.id}: ${q.text.substring(0, 30)}...</option>`).join("");
       }
 
       const qpSel = document.getElementById("q-input-pianist");
@@ -742,21 +900,24 @@ function startQuestionTimer(questionId) {
 
     function setLiveState(status) {
       db.liveState.status = status;
-          if (status === "question") {
-      db.liveState.activeQuestionId = document.getElementById("admin-select-question").value;
-      db.liveState.questionStartedAt = Date.now();
-    } else {
-      db.liveState.questionStartedAt = null;
-    }
+      if (status === "question") {
+        const chosenId = document.getElementById("admin-select-question").value;
+        db.liveState.activeQuestionId = chosenId;
+        db.liveState.questionStartedAt = Date.now();
+        selectedOptionIndex = null;
+        lastRenderedQuestionId = null;
+      } else {
+        db.liveState.questionStartedAt = null;
+      }
       saveData(db);
     }
 
     function savePerformer() {
-      const name = document.getElementById("p-name").value;
-      const piece = document.getElementById("p-piece").value;
-      const composer = document.getElementById("p-composer").value;
-      const bio = document.getElementById("p-bio").value;
-      const desc = document.getElementById("p-desc").value;
+      const name = document.getElementById("p-name").value.trim();
+      const piece = document.getElementById("p-piece").value.trim();
+      const composer = document.getElementById("p-composer").value.trim();
+      const bio = document.getElementById("p-bio").value.trim();
+      const desc = document.getElementById("p-desc").value.trim();
 
       if (!name || !piece) return alert("Piyanist ismi ve Eser zorunludur.");
 
@@ -766,16 +927,16 @@ function startQuestionTimer(questionId) {
     }
 
     function saveQuestion() {
-      const text = document.getElementById("q-input-text").value;
+      const text = document.getElementById("q-input-text").value.trim();
       const performerId = document.getElementById("q-input-pianist").value;
       const options = [
-        document.getElementById("q-opt-A").value,
-        document.getElementById("q-opt-B").value,
-        document.getElementById("q-opt-C").value,
-        document.getElementById("q-opt-D").value
+        document.getElementById("q-opt-A").value.trim(),
+        document.getElementById("q-opt-B").value.trim(),
+        document.getElementById("q-opt-C").value.trim(),
+        document.getElementById("q-opt-D").value.trim()
       ];
-      const correct = parseInt(document.getElementById("q-correct-opt").value);
-      const explanation = document.getElementById("q-explanation").value;
+      const correct = parseInt(document.getElementById("q-correct-opt").value, 10);
+      const explanation = document.getElementById("q-explanation").value.trim();
 
       if (!text || options.some(o => !o)) return alert("Tüm soru alanlarını doldurunuz.");
 
@@ -786,10 +947,10 @@ function startQuestionTimer(questionId) {
 
     function startFinalistStage() {
       if (db.participants.length === 0) return alert("Katılımcı bulunmuyor.");
-      
+
       let maxScore = -1;
       db.participants.forEach(p => { if (p.score > maxScore) maxScore = p.score; });
-      
+
       db.finalists = db.participants.filter(p => p.score === maxScore);
       db.liveState.status = "finalist";
       db.liveState.tieBreakerActive = false;
@@ -811,7 +972,7 @@ function startQuestionTimer(questionId) {
 
       db.finalists.forEach(f => {
         const p = db.participants.find(x => x.name === f.name);
-        if (p && p.finalAnswer !== null) {
+        if (p && p.finalAnswer !== null && !isNaN(p.finalAnswer)) {
           const diff = Math.abs(p.finalAnswer - correctTarget);
           if (diff < bestDiff) {
             bestDiff = diff;
@@ -832,7 +993,7 @@ function startQuestionTimer(questionId) {
     function renderAnalytics() {
       const totalP = db.participants.length;
       let totalAnswers = 0;
-      db.participants.forEach(p => totalAnswers += Object.keys(p.answers).length);
+      db.participants.forEach(p => totalAnswers += Object.keys(p.answers || {}).length);
 
       document.getElementById("analytics-overview").innerHTML = `
         <div class="card"><span class="text-muted">Toplam Katılımcı</span><h3>${totalP}</h3></div>
@@ -866,7 +1027,7 @@ function startQuestionTimer(questionId) {
         db.participants = [];
         db.finalists = [];
         db.winner = null;
-        db.liveState = { status: "waiting", activeQuestionId: null, tieBreakerActive: false };
+        db.liveState = { status: "waiting", activeQuestionId: null, tieBreakerActive: false, questionStartedAt: null };
         saveData(db);
         alert("Yarışma verileri sıfırlandı.");
       }
@@ -875,14 +1036,33 @@ function startQuestionTimer(questionId) {
     function resetAllData() {
       if (confirm("TÜM VERİLER (Piyanistler ve sorular dahil) silinecek! Onaylıyor musunuz?")) {
         localStorage.removeItem("piano_concert_db");
-        db = DEFAULT_DATA;
+        db = structuredClone(DEFAULT_DATA);
         saveData(db);
         alert("Tüm veri tabanı varsayılan moda döndürüldü.");
       }
     }
 
+    window.addEventListener("storage", (event) => {
+      if (event.key === "piano_concert_db" && event.newValue) {
+        db = JSON.parse(event.newValue);
+        render();
+      }
+    });
+
+    setInterval(() => {
+      if (FIREBASE_DB_URL) {
+        pullCloudData();
+      } else {
+        const latest = loadData();
+        if (JSON.stringify(latest) !== JSON.stringify(db)) {
+          db = latest;
+          render();
+        }
+      }
+    }, 1500);
+
     render();
+    if (FIREBASE_DB_URL) pullCloudData();
   </script>
 </body>
 </html>
-
