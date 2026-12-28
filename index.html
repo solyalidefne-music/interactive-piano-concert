@@ -625,6 +625,7 @@ function startQuestionTimer(questionId) {
         if (selectedOptionIndex === q.correct) {
           participant.score += 10;
         }
+              stopQuestionTimer();
         saveData(db);
       }
     }
