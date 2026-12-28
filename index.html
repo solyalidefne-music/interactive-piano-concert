@@ -642,9 +642,9 @@ function startQuestionTimer(questionId) {
       if (!q) return;
 
       let totalVotes = 0;
-      let counts = [0, 0, 0, 0];
+            let counts = [0, 0, 0, 0];
       db.participants.forEach(p => {
-        if (p.answers[q.id] !== undefined) {
+        if (typeof p.answers[q.id] === "number") {
           counts[p.answers[q.id]]++;
           totalVotes++;
         }
