@@ -521,19 +521,14 @@ function startQuestionTimer(questionId) {
       `).join("");
 
             const pianistsList = document.getElementById("pianists-list");
-      pianistsList.innerHTML = db.performers.map(p => {
-        const bioText = p.bio ? `<p style="margin-top:0.5rem;">${p.bio}</p>` : "";
-        const factsText = p.facts ? `<p class="text-muted" style="margin-top:0.5rem;"><em>İlginç Bilgi: ${p.facts}</em></p>` : "";
-        return `
-          <div class="card">
-            <h3>${p.name}</h3>
-            <p class="text-gold">${p.piece}</p>
-            ${bioText}
-            ${factsText}
-          </div>
-        `;
-      }).join("");
-
+      pianistsList.innerHTML = db.performers.map(p => `
+        <div class="card">
+          <h3>${p.name || "-"}</h3>
+          <p class="text-gold">${p.piece || "-"}</p>
+          <p style="margin-top:0.5rem;">${p.bio || "-"}</p>
+          <p class="text-muted" style="margin-top:0.5rem;"><em>İlginç Bilgi: ${p.facts || "-"}</em></p>
+        </div>
+      `).join("");
       renderLiveExperience();
       renderAdminSelects();
     }
