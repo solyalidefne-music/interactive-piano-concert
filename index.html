@@ -463,26 +463,32 @@ function stopQuestionTimer() {
 function startQuestionTimer(questionId) {
   stopQuestionTimer();
   activeTimerQuestionId = questionId;
-  questionTimeLeft = QUESTION_SECONDS;
 
-  const timerEl = document.getElementById("q-timer");
-  if (timerEl) timerEl.innerText = `Kalan Süre: ${questionTimeLeft}s`;
+  if (!db.liveState.questionStartedAt) {
+    db.liveState.questionStartedAt = Date.now();
+    localStorage.setItem("piano_concert_db", JSON.stringify(db));
+  }
 
-  questionTimerInterval = setInterval(() => {
-    questionTimeLeft -= 1;
+  function updateCountdown() {
+    const elapsedSeconds = Math.floor((Date.now() - db.liveState.questionStartedAt) / 1000);
+    questionTimeLeft = Math.max(0, QUESTION_SECONDS - elapsedSeconds);
+
     const el = document.getElementById("q-timer");
-    if (el) el.innerText = `Kalan Süre: ${Math.max(0, questionTimeLeft)}s`;
+    if (el) el.innerText = `Kalan Süre: ${questionTimeLeft}s`;
 
     if (questionTimeLeft <= 0) {
       stopQuestionTimer();
       const participant = db.participants.find(p => p.name === currentUser);
       if (participant && participant.answers[questionId] === undefined) {
-        participant.answers[questionId] = null; // null = süre doldu / cevap verilmedi
+        participant.answers[questionId] = null;
         selectedOptionIndex = null;
         saveData(db);
       }
     }
-  }, 1000);
+  }
+
+  updateCountdown();
+  questionTimerInterval = setInterval(updateCountdown, 500);
 }
     
     function switchTab(tabId) {
