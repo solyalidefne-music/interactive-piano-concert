@@ -448,6 +448,44 @@
     let db = loadData();
     let currentUser = localStorage.getItem("piano_current_user") || null;
 
+const QUESTION_SECONDS = 20;
+let questionTimerInterval = null;
+let questionTimeLeft = QUESTION_SECONDS;
+let activeTimerQuestionId = null;
+
+function stopQuestionTimer() {
+  if (questionTimerInterval) {
+    clearInterval(questionTimerInterval);
+    questionTimerInterval = null;
+  }
+  activeTimerQuestionId = null;
+}
+
+function startQuestionTimer(questionId) {
+  stopQuestionTimer();
+  activeTimerQuestionId = questionId;
+  questionTimeLeft = QUESTION_SECONDS;
+
+  const timerEl = document.getElementById("q-timer");
+  if (timerEl) timerEl.innerText = `Kalan Süre: ${questionTimeLeft}s`;
+
+  questionTimerInterval = setInterval(() => {
+    questionTimeLeft -= 1;
+    const el = document.getElementById("q-timer");
+    if (el) el.innerText = `Kalan Süre: ${Math.max(0, questionTimeLeft)}s`;
+
+    if (questionTimeLeft <= 0) {
+      stopQuestionTimer();
+      const participant = db.participants.find(p => p.name === currentUser);
+      if (participant && participant.answers[questionId] === undefined) {
+        participant.answers[questionId] = null; // null = süre doldu / cevap verilmedi
+        selectedOptionIndex = null;
+        saveData(db);
+      }
+    }
+  }, 1000);
+}
+    
     function switchTab(tabId) {
       document.querySelectorAll(".section-page").forEach(el => el.classList.remove("active"));
       document.querySelectorAll("nav button").forEach(el => el.classList.remove("active"));
