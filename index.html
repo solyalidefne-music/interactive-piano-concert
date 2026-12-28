@@ -735,9 +735,12 @@ function startQuestionTimer(questionId) {
 
     function setLiveState(status) {
       db.liveState.status = status;
-      if (status === "question") {
-        db.liveState.activeQuestionId = document.getElementById("admin-select-question").value;
-      }
+          if (status === "question") {
+      db.liveState.activeQuestionId = document.getElementById("admin-select-question").value;
+      db.liveState.questionStartedAt = Date.now();
+    } else {
+      db.liveState.questionStartedAt = null;
+    }
       saveData(db);
     }
 
