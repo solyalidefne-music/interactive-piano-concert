@@ -607,6 +607,8 @@ function startQuestionTimer(questionId) {
       } else if (state === "winner") {
         document.getElementById("live-status-winner").classList.remove("hidden");
         document.getElementById("winner-name-display").innerText = db.winner ? db.winner.name : "-";
+      } else {
+        stopQuestionTimer();
       }
     }
 
